@@ -11,5 +11,9 @@ def is_up(url):
 
 
 if __name__ == "__main__":
+    all_up = True
     for url in sys.argv[1:]:
-        print(("UP   " if is_up(url) else "DOWN ") + url)
+        up = is_up(url)
+        all_up = all_up and up
+        print(("UP   " if up else "DOWN ") + url)
+    sys.exit(0 if all_up else 1)
